@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://nemelesurek.github.io/nemeles-rp-showcase/"><img src="https://img.shields.io/badge/Live_Portfolio-GitHub_Pages-00D4FF?style=flat-square&logo=githubpages&logoColor=white" alt="Live Portfolio" /></a>
   <a href="docs/SERVICES.md"><img src="https://img.shields.io/badge/Services-Open%20for%20Commissions%20%26%20Roles-48E0A4?style=flat-square" alt="Open for Commissions" /></a>
   <img src="https://img.shields.io/badge/Private%20Build-39%20Modules%20%C2%B7%2066%20Plugins-D6126E?style=flat-square" alt="39 Modules 66 Plugins" />
   <img src="https://img.shields.io/badge/Scale-79k%20Java%20LOC%20%C2%B7%20360%2B%20Tests-5E288C?style=flat-square" alt="79k LOC" />
@@ -13,6 +14,7 @@
 
 <p align="center">
   <strong>Custom Minecraft Engineering · Java ⇄ Bedrock Crossplay · Backend APIs & Integrations</strong><br/>
+  <a href="https://nemelesurek.github.io/nemeles-rp-showcase/">Live Showcase Site</a> ·
   <a href="#-work-with-me--services">Hire / Services</a> ·
   <a href="#-visual-showcase-private-build--watermarked">Visual Showcase</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture (6 ADRs)</a> ·
@@ -119,6 +121,13 @@ Renders loaded world chunks from the player's perspective directly into vanilla 
 
 ## 🏛️ System Architecture
 
+<p align="center">
+  <img src="assets/showcase/architecture_map.png" alt="Bahía Negra RP — System Architecture Overview" width="100%" />
+</p>
+
+<details>
+<summary><strong>📐 Interactive Mermaid Dependency Graph (click to expand)</strong></summary>
+
 ```mermaid
 flowchart TD
     subgraph API["Contract Layer (nemeles-core-api)"]
@@ -145,6 +154,8 @@ flowchart TD
     API --> SUITE
     SUITE -.zero-mod parity.-> EXT
 ```
+
+</details>
 
 👉 Read all 6 **Architecture Decision Records** in **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** and the transparent QA status in **[`docs/ROADMAP_AND_QA.md`](docs/ROADMAP_AND_QA.md)**.
 

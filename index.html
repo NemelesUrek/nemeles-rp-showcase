@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nemeles · Bahía Negra RP — Custom Minecraft Crossplay &amp; Java Engineering</title>
+  <meta name="description" content="Zero-source architecture &amp; visual showcase for Bahía Negra RP (39 Maven modules, 66 plugins, ~79k Java LOC, zero-mod Java + Bedrock/Switch crossplay, 3D voxel raytracer camera). Custom Minecraft &amp; Java backend engineering." />
+  <meta property="og:title" content="Nemeles · Bahía Negra RP Showcase &amp; Services" />
+  <meta property="og:description" content="39 Maven modules · 66 plugins · Zero-mod Java + Bedrock/Switch crossplay · Custom 3D voxel raytracer camera. Open for roles &amp; commissions." />
+  <meta property="og:image" content="https://nemelesurek.github.io/nemeles-rp-showcase/assets/showcase/banner.png" />
+  <style>
+    :root {
+      --bg: #080b14;
+      --bg-card: rgba(17, 23, 38, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --magenta: #d6126e;
+      --cyan: #00d4ff;
+      --emerald: #10b981;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(900px 500px at 12% 4%, rgba(214, 18, 110, 0.16), transparent 60%),
+        radial-gradient(900px 500px at 88% 12%, rgba(0, 212, 255, 0.14), transparent 60%),
+        radial-gradient(700px 500px at 50% 95%, rgba(16, 185, 129, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1160px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--text); }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(214,18,110,0.3), rgba(0,212,255,0.25));
+      border: 1px solid rgba(0,212,255,0.55);
+      display: grid; place-items: center; font-weight: 900; font-size: 18px;
+    }
+    .nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    .nav a { color: var(--muted); font-weight: 500; }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    .lang-btn {
+      background: rgba(148,163,184,0.12); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--cyan); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 36px 20px 80px; }
+    .hero { text-align: center; margin-bottom: 48px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.45);
+      color: #6ee7b7; border-radius: 999px; padding: 6px 16px; font-size: 13px; font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .grad { background: linear-gradient(90deg, #fff 0%, #7dd3fc 52%, #f472b6 100%); -webkit-background-clip: text; color: transparent; }
+    .lead { max-width: 780px; margin: 0 auto 24px; color: var(--muted); font-size: 1.05rem; }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      border: 1px solid transparent; transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: linear-gradient(90deg, var(--magenta), #9333ea); color: #fff; box-shadow: 0 8px 28px rgba(214,18,110,0.3); }
+    .btn-ghost { background: var(--bg-card); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--cyan); }
+    .hero-img {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); display: block;
+    }
+    .notice {
+      margin: 22px auto 0; max-width: 900px;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(214, 18, 110, 0.35);
+      border-radius: 12px; padding: 12px 18px; font-size: 13px; color: #cbd5e1;
+    }
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px; margin: 40px 0 56px;
+    }
+    .metric {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; position: relative; overflow: hidden;
+    }
+    .metric::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--magenta), var(--cyan));
+    }
+    .metric .val { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+    .metric .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    section { margin-bottom: 64px; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-head h2 { font-size: 1.7rem; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; transition: border-color .15s ease;
+    }
+    .card:hover { border-color: rgba(0, 212, 255, 0.45); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 12px; background: rgba(0,212,255,0.12); color: #7dd3fc; border: 1px solid rgba(0,212,255,0.3);
+    }
+    .tag.mag { background: rgba(214,18,110,0.14); color: #f9a8d4; border-color: rgba(214,18,110,0.35); }
+    .tag.em { background: rgba(16,185,129,0.14); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .gallery-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; cursor: pointer; transition: transform .16s ease, border-color .16s ease;
+    }
+    .gallery-card:hover { transform: translateY(-2px); border-color: rgba(0,212,255,0.5); }
+    .gallery-card img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; background: #0d1220; }
+    .gallery-card .cap { padding: 14px 16px; }
+    .gallery-card .cap strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .gallery-card .cap span { font-size: 13px; color: var(--muted); }
+    .arch-img { width: 100%; border-radius: var(--radius); border: 1px solid var(--border); cursor: pointer; display: block; }
+    .contact-box {
+      background: linear-gradient(135deg, rgba(214,18,110,0.14), rgba(0,212,255,0.12));
+      border: 1px solid rgba(0,212,255,0.35); border-radius: 20px; padding: 34px 26px; text-align: center;
+    }
+    .contact-box h2 { font-size: 1.8rem; margin-bottom: 10px; }
+    .contact-box p { color: #cbd5e1; max-width: 680px; margin: 0 auto 22px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 20px; text-align: center;
+      color: var(--muted); font-size: 13px;
+    }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(4, 6, 12, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 12px; border: 1px solid var(--border); }
+    .es { display: none; }
+    body.lang-es .en { display: none; }
+    body.lang-es .es { display: inline; }
+    body.lang-es .es-block { display: block; }
+    body.lang-es .en-block { display: none; }
+    .es-block { display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://github.com/NemelesUrek">
+        <span class="brand-mark">N</span>
+        <span>NEMELES <span style="color:var(--cyan);font-weight:500;">· Showcase</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#services"><span class="en">Services</span><span class="es">Servicios</span></a>
+        <a href="#gallery"><span class="en">Visuals</span><span class="es">Galería</span></a>
+        <a href="#architecture"><span class="en">Architecture</span><span class="es">Arquitectura</span></a>
+        <a href="https://github.com/NemelesUrek/nemeles-rp-showcase">GitHub Repo</a>
+        <a href="https://github.com/NemelesUrek">All Projects</a>
+        <button class="lang-btn" id="langBtn" type="button">ES / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="status-pill"><span class="dot"></span>
+        <span class="en">Available for Remote Roles &amp; Custom Engineering Commissions</span>
+        <span class="es">Disponible para puestos remotos y desarrollo a medida</span>
+      </div>
+      <h1><span class="grad">Bahía Negra RP</span> · Zero-Mod Crossplay Engineering</h1>
+      <p class="lead en-block">
+        Production-grade GTA-RP platform in Java &amp; PaperMC engineered for true PC Java, Bedrock, Mobile &amp; Nintendo Switch parity — zero client mods required. Built by <strong>Nemeles</strong> (@NemelesUrek).
+      </p>
+      <p class="lead es-block">
+        Plataforma GTA-RP en Java y PaperMC diseñada con paridad real para PC Java, Bedrock, móvil y Nintendo Switch — 0 MB de mods de cliente. Desarrollada por <strong>Nemeles</strong> (@NemelesUrek).
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:emuiser1@gmail.com?subject=Project%20Inquiry%20-%20Nemeles">
+          <span class="en">Contact / Request Quote</span><span class="es">Contactar / Cotizar</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/NemelesUrek/nemeles-rp-showcase">
+          <span class="en">★ Star Showcase on GitHub</span><span class="es">★ Dejar estrella en GitHub</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/NemelesUrek/nemeles-rp-showcase/blob/main/docs/SERVICES.md">
+          <span class="en">Full Services Catalog</span><span class="es">Catálogo de Servicios</span>
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/emuiser-ponce-mayorga-252991137/">LinkedIn</a>
+      </div>
+      <img class="hero-img" src="assets/showcase/banner.png" alt="Bahía Negra RP Banner" />
+      <div class="notice">
+        <span class="en"><strong>Zero Source Code Published:</strong> Production code, configs, schemas, 3D assets, and server internals stay strictly private. This site presents verified architecture, metrics, and watermarked technical renders only.</span>
+        <span class="es"><strong>Sin código fuente expuesto:</strong> El código de producción, configuraciones, esquemas, modelos 3D e internos del servidor son 100% privados. Este sitio muestra únicamente arquitectura verificada, métricas y renders con marca de agua.</span>
+      </div>
+    </section>
+
+    <div class="metrics">
+      <div class="metric"><div class="val">39 Modules</div><div class="lbl en-block">66 integrated runtime plugins</div><div class="lbl es-block">66 plugins integrados en runtime</div></div>
+      <div class="metric"><div class="val">~79k LOC</div><div class="lbl en-block">697 main + 129 test Java files</div><div class="lbl es-block">697 archivos main + 129 de tests</div></div>
+      <div class="metric"><div class="val">7.75 MiB</div><div class="lbl en-block">Strict Nintendo Switch pack budget</div><div class="lbl es-block">Presupuesto estricto Nintendo Switch</div></div>
+      <div class="metric"><div class="val">0 MB Mods</div><div class="lbl en-block">Java + Bedrock + Consoles parity</div><div class="lbl es-block">Paridad Java + Bedrock + Consolas</div></div>
+    </div>
+
+    <section id="services">
+      <div class="sec-head">
+        <h2><span class="en">Engineering Services &amp; Capabilities</span><span class="es">Servicios de Ingeniería y Desarrollo</span></h2>
+        <p class="en-block">Custom quotes scoped to your architecture, timeline, and target platforms — delivered with staging verification and automated tests.</p>
+        <p class="es-block">Cotización a medida según arquitectura, plazos y plataformas objetivo — entregado con entorno de staging y pruebas automatizadas.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag mag">Minecraft · PaperMC</span>
+          <h3><span class="en">Custom Plugins &amp; RP Systems</span><span class="es">Plugins a Medida y Sistemas RP</span></h3>
+          <p class="en-block">Modular Java 17/21 architectures, atomic anti-dupe economies, SQLite/MySQL migrations, custom gameplay loops, vehicles, law/justice, and deterministic NPCs.</p>
+          <p class="es-block">Arquitecturas modulares en Java 17/21, economías atómicas anti-dupes, migraciones SQLite/MySQL, mecánicas propias, vehículos, justicia y NPCs deterministas.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Java + Bedrock + Switch</span>
+          <h3><span class="en">True Zero-Mod Crossplay</span><span class="es">Crossplay Real Sin Mods</span></h3>
+          <p class="en-block">GeyserMC, Floodgate, unified Java Dialog / Bedrock Cumulus UIs, animated 3D props synced across platforms, and console-safe resource pack optimization.</p>
+          <p class="es-block">GeyserMC, Floodgate, UI unificada Java Dialog / Bedrock Cumulus, props 3D animados sincronizados y optimización de packs para consolas.</p>
+        </div>
+        <div class="card">
+          <span class="tag em">Backend · Security · Web</span>
+          <h3><span class="en">Java APIs, Integrations &amp; Audits</span><span class="es">APIs Java, Integraciones y Auditorías</span></h3>
+          <p class="en-block">Spring Boot REST APIs (RBAC, Swagger, Docker, CI), Discord/voice/API bridges, security &amp; anti-dupe audits, and lightweight browser tools.</p>
+          <p class="es-block">APIs REST en Spring Boot (RBAC, Swagger, Docker, CI), integraciones Discord/voz/APIs, auditorías anti-dupes/permisos y herramientas web sin dependencias.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="sec-head">
+        <h2><span class="en">Visual Showcase (Watermarked Previews)</span><span class="es">Galería Visual (Capturas con Marca de Agua)</span></h2>
+        <p class="en-block">Click any preview to inspect full resolution. Real renders from our custom Java voxel raytracer and crossplay 3D asset pipeline.</p>
+        <p class="es-block">Haz clic en cualquier captura para verla en tamaño completo. Renders reales de nuestro raytracer 3D en Java y pipeline de props crossplay.</p>
+      </div>
+      <div class="grid-2">
+        <div class="gallery-card" data-full="assets/showcase/camera_plaza_atmosphere.png">
+          <img src="assets/showcase/camera_plaza_atmosphere.png" alt="Plaza atmosphere raytracer render" loading="lazy" />
+          <div class="cap">
+            <strong>3D Voxel Raytracer · Day / Sunset / Night</strong>
+            <span>RGB vs Bayer 4x4 244-color vanilla FILLED_MAP quantization.</span>
+          </div>
+        </div>
+        <div class="gallery-card" data-full="assets/showcase/camera_casino_quantization.png">
+          <img src="assets/showcase/camera_casino_quantization.png" alt="Casino neon lighting render" loading="lazy" />
+          <div class="cap">
+            <strong>Night Lighting &amp; Dithering Fidelity</strong>
+            <span>Neon facade illumination projected directly onto vanilla maps.</span>
+          </div>
+        </div>
+        <div class="gallery-card" data-full="assets/showcase/camera_interior_and_pool.png">
+          <img src="assets/showcase/camera_interior_and_pool.png" alt="Interior and translucent water" loading="lazy" />
+          <div class="cap">
+            <strong>Interiors &amp; Translucent Water</strong>
+            <span>Server-side voxel casting through glass, water, and warm light sources.</span>
+          </div>
+        </div>
+        <div class="gallery-card" data-full="assets/showcase/camera_selfie_and_hd.png">
+          <img src="assets/showcase/camera_selfie_and_hd.png" alt="3D selfie and HD 2x2 mode" loading="lazy" />
+          <div class="cap">
+            <strong>3D Selfie Mode &amp; 256×256 HD 2×2</strong>
+            <span>Includes live Bedrock skin resolution via Geyser API.</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px;">
+        <div class="gallery-card" data-full="assets/showcase/props_isometric_highlights.png">
+          <img src="assets/showcase/props_isometric_highlights.png" alt="18 of 42 animated 3D props" style="aspect-ratio:auto;" loading="lazy" />
+          <div class="cap">
+            <strong>Crossplay Animated 3D Props (18 / 42 Highlights)</strong>
+            <span>Synchronized Java + Bedrock models with idle/interact states inside Switch memory limits.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="sec-head">
+        <h2><span class="en">System Architecture</span><span class="es">Arquitectura del Sistema</span></h2>
+        <p class="en-block">Ports-and-adapters modular separation across 39 Maven modules. Read all 6 Architecture Decision Records in <a href="https://github.com/NemelesUrek/nemeles-rp-showcase/blob/main/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>.</p>
+        <p class="es-block">Separación modular ports-and-adapters en 39 módulos Maven. Lee los 6 ADRs completos en <a href="https://github.com/NemelesUrek/nemeles-rp-showcase/blob/main/docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>.</p>
+      </div>
+      <img class="arch-img" src="assets/showcase/architecture_map.png" alt="Bahía Negra RP Architecture Diagram" data-full="assets/showcase/architecture_map.png" />
+    </section>
+
+    <section class="contact-box">
+      <h2><span class="en">Let's Build Something Solid</span><span class="es">Construyamos Algo Sólido</span></h2>
+      <p class="en-block">Hiring a Java Backend Engineer or commissioning custom Minecraft plugins, crossplay packs, APIs, or security audits? Live technical demos are available upon request.</p>
+      <p class="es-block">¿Buscas un desarrollador Backend Java o necesitas plugins a medida, crossplay real, APIs o auditorías de seguridad? Demos técnicas en vivo disponibles bajo solicitud.</p>
+      <div class="cta-row" style="margin-bottom:0;">
+        <a class="btn btn-primary" href="mailto:emuiser1@gmail.com">emuiser1@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/emuiser-ponce-mayorga-252991137/">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/NemelesUrek">GitHub (@NemelesUrek)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Nemeles (@NemelesUrek) · All Rights Reserved · Proprietary Showcase (Zero Production Source Code)
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <img id="lbImg" src="" alt="Full preview" />
+  </div>
+
+  <script>
+    const btn = document.getElementById("langBtn");
+    btn.addEventListener("click", () => document.body.classList.toggle("lang-es"));
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    document.querySelectorAll("[data-full]").forEach(el => {
+      el.addEventListener("click", () => {
+        lbImg.src = el.getAttribute("data-full");
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+  </script>
+</body>
+</html>
